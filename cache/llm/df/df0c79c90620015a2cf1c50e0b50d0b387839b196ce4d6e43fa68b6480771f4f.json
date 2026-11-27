@@ -1,0 +1,1 @@
+{"model": "nvidia/nemotron-3.5-lightning-30b-a3b", "content": "{\"text\": \"سنجیده مهندس DevOps Kubernetes Terraform ArgoCD\"}", "prompt_tokens": 223, "completion_tokens": 3113, "latency_s": 17.109544096999798}

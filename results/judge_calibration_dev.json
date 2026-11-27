@@ -1,0 +1,257 @@
+{
+  "n": 10,
+  "fingerprints": {
+    "v1": "2f06c5b959bf",
+    "v2": "1016cd4b74c5"
+  },
+  "versions": {
+    "v1": {
+      "n": 10,
+      "kappa": 0.9019607843137255,
+      "kappa_ci": [
+        0.0,
+        1.0
+      ],
+      "spearman": 0.8147015986084702,
+      "spearman_ci": [
+        0.408248290463863,
+        1.0
+      ],
+      "mean_signed_error": 0.2,
+      "mean_abs_error": 0.2,
+      "exact_match": 0.8,
+      "vocab_mismatch": {
+        "n": 4,
+        "mean_signed_error": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "other": {
+        "n": 6,
+        "mean_signed_error": 0.3333333333333333,
+        "ci": [
+          0.0,
+          0.6666666666666666
+        ]
+      },
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "scores": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        0,
+        1,
+        3,
+        3,
+        3
+      ]
+    },
+    "v2": {
+      "n": 10,
+      "kappa": 0.8623853211009174,
+      "kappa_ci": [
+        0.0,
+        1.0
+      ],
+      "spearman": 0.8022574532384202,
+      "spearman_ci": [
+        0.408248290463863,
+        1.0
+      ],
+      "mean_signed_error": 0.1,
+      "mean_abs_error": 0.3,
+      "exact_match": 0.7,
+      "vocab_mismatch": {
+        "n": 4,
+        "mean_signed_error": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "other": {
+        "n": 6,
+        "mean_signed_error": 0.16666666666666666,
+        "ci": [
+          -0.3333333333333333,
+          0.6666666666666666
+        ]
+      },
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "scores": [
+        3,
+        3,
+        1,
+        3,
+        3,
+        0,
+        1,
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  "disagreements": {
+    "v1": [
+      {
+        "query_id": "q-007",
+        "job_id": "job-023",
+        "stratum": "clear_match",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-040",
+        "job_id": "job-157",
+        "stratum": "seniority_mismatch",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-005",
+        "job_id": "job-004",
+        "stratum": "vocab_mismatch",
+        "human": 3,
+        "judge": 3,
+        "error": 0,
+        "note": ""
+      },
+      {
+        "query_id": "q-011",
+        "job_id": "job-059",
+        "stratum": "buzzword_trap",
+        "human": 1,
+        "judge": 1,
+        "error": 0,
+        "note": ""
+      },
+      {
+        "query_id": "q-020",
+        "job_id": "job-193",
+        "stratum": "clear_nonmatch",
+        "human": 2,
+        "judge": 2,
+        "error": 0,
+        "note": ""
+      }
+    ],
+    "v2": [
+      {
+        "query_id": "q-007",
+        "job_id": "job-023",
+        "stratum": "clear_match",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-020",
+        "job_id": "job-193",
+        "stratum": "clear_nonmatch",
+        "human": 2,
+        "judge": 1,
+        "error": -1,
+        "note": ""
+      },
+      {
+        "query_id": "q-040",
+        "job_id": "job-157",
+        "stratum": "seniority_mismatch",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-005",
+        "job_id": "job-004",
+        "stratum": "vocab_mismatch",
+        "human": 3,
+        "judge": 3,
+        "error": 0,
+        "note": ""
+      },
+      {
+        "query_id": "q-011",
+        "job_id": "job-059",
+        "stratum": "buzzword_trap",
+        "human": 1,
+        "judge": 1,
+        "error": 0,
+        "note": ""
+      }
+    ]
+  },
+  "comparison": {
+    "kappa_v2_minus_v1": -0.03957546321280814,
+    "kappa_diff_ci": [
+      -0.1578947368421052,
+      0.0709939148073021
+    ],
+    "vocab_bias_v1": 0.0,
+    "vocab_bias_v2": 0.0,
+    "v2_less_biased_on_vocab_mismatch": false
+  },
+  "set": "dev",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

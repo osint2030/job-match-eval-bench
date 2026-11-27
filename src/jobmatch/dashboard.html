@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>job-match-eval-bench · live status</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1c2230; --muted: #667085; --line: #e3e6ec;
+    --accent: #3b6df0; --ok: #1a9b5b; --warn: #c27a06; --bad: #d23b3b; --bar: #dfe4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c; --card: #1a1f29; --text: #e6e9f0; --muted: #98a2b3; --line: #2a303c;
+      --accent: #6d95ff; --ok: #3ccf8a; --warn: #f0b252; --bad: #ff7676; --bar: #2a3140;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline;
+           padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--card); }
+  header h1 { font-size: 16px; margin: 0; }
+  #conn { margin-left: auto; font-size: 12px; color: var(--muted); }
+  #conn.bad { color: var(--bad); font-weight: 600; }
+  main { display: grid; gap: 12px; padding: 12px 16px 28px;
+         grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); max-width: 1400px; margin: 0 auto; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  section.wide { grid-column: 1 / -1; }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  .big { font-size: 26px; font-weight: 650; }
+  .muted { color: var(--muted); } .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .bar { height: 8px; background: var(--bar); border-radius: 99px; overflow: hidden; margin: 6px 0 10px; }
+  .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+  .bar.ok > i { background: var(--ok); }
+  .row { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; padding: 2px 0; }
+  .task { display: flex; gap: 8px; padding: 2px 0; }
+  .task .box { width: 16px; flex: none; text-align: center; }
+  .task.done { color: var(--muted); }
+  .phase { margin-top: 10px; font-weight: 600; }
+  .phase small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .cp { margin: 4px 0 0 4px; padding-left: 10px; border-left: 2px solid var(--line); font-size: 13px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 600;
+          border: 1px solid currentColor; }
+  pre { margin: 6px 0 0; padding: 8px; background: var(--bg); border-radius: 6px; overflow-x: auto;
+        font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap;
+        word-break: break-all; max-height: 130px; }
+  .log + .log { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  svg.spark { width: 100%; height: 44px; display: block; }
+  svg.spark rect { fill: var(--accent); }
+  button { font: inherit; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line);
+           background: var(--bg); color: var(--text); cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .empty { color: var(--muted); font-style: italic; }
+  code { font: 12px ui-monospace, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1>job-match-eval-bench · live status</h1>
+  <span id="clock" class="muted"></span>
+  <span id="conn">connecting…</span>
+</header>
+<main id="main"></main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") el.className = v; else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+  return el;
+}
+const fmtDur = (s) => {
+  if (s == null) return "–";
+  s = Math.round(s);
+  if (s < 60) return s + "s";
+  if (s < 3600) return Math.floor(s / 60) + "m " + (s % 60) + "s";
+  return Math.floor(s / 3600) + "h " + Math.floor((s % 3600) / 60) + "m";
+};
+const fmtBytes = (b) => {
+  if (b == null) return "–";
+  const u = ["B", "KB", "MB", "GB"]; let i = 0;
+  while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; }
+  return b.toFixed(i ? 1 : 0) + " " + u[i];
+};
+const num = (n) => (n == null ? "–" : n.toLocaleString());
+const bar = (frac, ok) => h("div", { class: "bar" + (ok ? " ok" : "") },
+  h("i", { style: `width:${Math.max(0, Math.min(1, frac)) * 100}%` }));
+
+function spark(values) {
+  const W = 300, H = 44, n = values.length, max = Math.max(...values, 1), bw = W / Math.max(n, 1);
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "spark"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  values.forEach((v, i) => {
+    const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    const bh = v ? Math.max(2, (v / max) * (H - 2)) : 0;
+    r.setAttribute("x", i * bw + 0.5); r.setAttribute("width", Math.max(bw - 1, 1));
+    r.setAttribute("y", H - bh); r.setAttribute("height", bh);
+    svg.append(r);
+  });
+  return svg;
+}
+
+function tasksCard(t) {
+  const frac = t.total ? t.done / t.total : 0;
+  const card = h("section", { class: "wide" }, h("h2", {}, "Tasks"),
+    h("div", { class: "row" }, h("span", { class: "big" }, `${t.done} / ${t.total}`),
+      h("span", { class: "muted" }, `${Math.round(frac * 100)}% complete`)),
+    bar(frac, t.done === t.total && t.total > 0));
+  if (!t.phases.length) card.append(h("div", { class: "empty" }, "tasks/plan.md not found"));
+  const grid = h("div", { style: "display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))" });
+  for (const ph of t.phases) {
+    const d = ph.tasks.filter((x) => x.done).length;
+    const col = h("div", {}, h("div", { class: "phase" }, ph.name, h("small", {}, `${d}/${ph.tasks.length}`)));
+    for (const k of ph.tasks)
+      col.append(h("div", { class: "task" + (k.done ? " done" : "") },
+        h("span", { class: "box " + (k.done ? "ok" : "muted") }, k.done ? "✔" : "○"),
+        h("span", {}, `${k.n}. ${k.title}`)));
+    if (ph.checkpoint) {
+      const cp = h("div", { class: "cp" }, h("div", { class: "muted" }, ph.checkpoint.name));
+      for (const i of ph.checkpoint.items)
+        cp.append(h("div", { class: "task" + (i.done ? " done" : "") },
+          h("span", { class: "box " + (i.done ? "ok" : "muted") }, i.done ? "✔" : "○"), h("span", {}, i.text)));
+      col.append(cp);
+    }
+    grid.append(col);
+  }
+  card.append(grid);
+  return card;
+}
+
+function generationCard(g, llm) {
+  const card = h("section", {}, h("h2", {}, "Dataset generation (exact, from cache)"));
+  if (!g) return card.append(h("div", { class: "empty" }, "unavailable")), card;
+  const [jd, jt] = g.jobs, [qd, qt] = g.queries, total = jt + qt, done = jd + qd;
+  card.append(h("div", { class: "row" }, h("span", { class: "big" }, `${done} / ${total}`),
+    h("span", { class: "muted" }, done === total ? "all generated" : "ETA " + fmtDur(g.eta_s))),
+    bar(total ? done / total : 0, done === total),
+    h("div", { class: "row" }, h("span", {}, "Job postings"), h("span", {}, `${jd} / ${jt}`)),
+    h("div", { class: "row" }, h("span", {}, "Queries"), h("span", {}, `${qd} / ${qt}`)));
+  return card;
+}
+
+function llmCard(l) {
+  return h("section", {}, h("h2", {}, "LLM calls (cache)"),
+    h("div", { class: "row" }, h("span", { class: "big" }, num(l.total_calls)),
+      h("span", { class: "muted" }, `last 5 min: ${l.calls_last_5min} (${(l.calls_last_5min / 5).toFixed(1)}/min)`)),
+    h("div", { class: "row" }, h("span", {}, "Calls in the last 24 h"),
+      h("span", { class: l.calls_last_24h >= 400 ? "warn" : "" }, `${num(l.calls_last_24h)} (free tier allows 500 per model per day)`)),
+    spark(l.per_min),
+    h("div", { class: "muted" }, "calls per minute, last 30 min"),
+    h("div", { class: "row" }, h("span", {}, "Avg latency (last 20)"),
+      h("span", {}, l.avg_latency_s == null ? "–" : l.avg_latency_s.toFixed(1) + "s")),
+    h("div", { class: "row" }, h("span", {}, "Last call"), h("span", {}, l.last_call_age_s == null ? "–" : fmtDur(l.last_call_age_s) + " ago")),
+    h("div", { class: "row" }, h("span", {}, "Tokens in / out"), h("span", {}, `${num(l.tokens_in)} / ${num(l.tokens_out)}`)));
+}
+
+function netCard(n) {
+  return h("section", {}, h("h2", {}, "Network (all interfaces, receive)"),
+    h("div", { class: "row" }, h("span", { class: "big" }, n.rx_bps == null ? "–" : fmtBytes(n.rx_bps) + "/s"),
+      h("span", { class: "muted" }, `since dashboard start: ${fmtBytes(n.since_start)}`)),
+    spark(n.history), h("div", { class: "muted" }, "download rate, last ~3 min (a busy line during an install means a download is running)"));
+}
+
+function procCard(ps) {
+  const card = h("section", {}, h("h2", {}, "Running processes"));
+  if (!ps.length) card.append(h("div", { class: "empty" }, "nothing running"));
+  for (const p of ps)
+    card.append(h("div", { class: "row" }, h("code", {}, p.cmd), h("span", { class: "muted" }, fmtDur(p.elapsed_s))));
+  return card;
+}
+
+function logsCard(logs) {
+  const card = h("section", { class: "wide" }, h("h2", {}, "Background jobs (log files)"));
+  if (!logs.length) card.append(h("div", { class: "empty" }, "no *.log files found (start with --log-dir)"));
+  for (const l of logs) {
+    const cls = { done: "ok", failed: "bad", running: "warn", stalled: "muted" }[l.state];
+    const label = l.state === "failed" ? `failed (exit ${l.exit})` : l.state === "done" ? "finished" : l.state;
+    card.append(h("div", { class: "log" },
+      h("div", { class: "row" }, h("strong", {}, l.dir + "/" + l.name),
+        h("span", {}, h("span", { class: "pill " + cls }, label), h("span", { class: "muted" }, "  updated " + fmtDur(l.age_s) + " ago"))),
+      h("pre", {}, l.tail.join("\n") || "(empty)")));
+  }
+  return card;
+}
+
+function dataCard(d) {
+  const row = (k, v) => h("div", { class: "row" }, h("span", {}, k),
+    h("span", { class: v == null ? "muted" : "" }, v == null ? "not yet" : String(v)));
+  const card = h("section", {}, h("h2", {}, "Data & results"),
+    row("data/jobs_sample.json", d.jobs), row("data/queries_resumes.json", d.queries),
+    row("data/golden_human_labels.json", d.golden), row("results/benchmark.json", d.benchmark ? "present" : null));
+  for (const [k, v] of Object.entries(d.qrels)) card.append(row(`results/qrels_${k}.json (labels)`, v));
+  return card;
+}
+
+let testsBusy = false;
+function testsCard(t) {
+  const btn = h("button", { onclick: async () => { testsBusy = true; await fetch("/api/run-tests", { method: "POST" }); } },
+    t.state === "running" ? "Running…" : "Run tests + lint");
+  if (t.state === "running") btn.disabled = true;
+  const card = h("section", {}, h("h2", {}, "Tests"), btn);
+  if (t.state === "done") {
+    card.append(h("div", { class: "row" }, h("span", { class: t.ok ? "ok" : "bad" }, t.ok ? "passing" : "problems"),
+      h("span", { class: "muted" }, fmtDur(Date.now() / 1000 - t.finished) + " ago")),
+      h("pre", {}, `pytest: ${t.tests}\nruff:   ${t.lint}`));
+  } else if (t.state === "idle") card.append(h("div", { class: "empty", style: "margin-top:8px" }, "not run in this session"));
+  return card;
+}
+
+function quotaBanner(logs) {
+  const hit = logs.filter((l) => l.quota);
+  if (!hit.length) return null;
+  return h("section", { class: "wide", style: "border-color:var(--bad)" },
+    h("strong", { class: "bad" }, "LLM daily quota reached"),
+    h("div", { class: "muted" }, "Stopped by the provider's per-day request limit (" + hit.map((l) => l.dir + "/" + l.name).join(", ")
+      + "). Cached work is kept; re-run the same command after the quota resets, or switch model/key/billing."));
+}
+
+function render(s) {
+  const main = $("#main"); main.replaceChildren(
+    quotaBanner(s.logs),
+    tasksCard(s.tasks), generationCard(s.generation, s.llm), llmCard(s.llm), netCard(s.network),
+    procCard(s.processes), dataCard(s.data), testsCard(s.tests), logsCard(s.logs));
+  $("#clock").textContent = "updated " + new Date(s.now * 1000).toLocaleTimeString();
+}
+
+async function tick() {
+  try {
+    const r = await fetch("/api/status", { cache: "no-store" });
+    render(await r.json());
+    $("#conn").textContent = "● live"; $("#conn").className = "";
+  } catch (e) {
+    $("#conn").textContent = "● disconnected — is the dashboard server running?"; $("#conn").className = "bad";
+  }
+}
+tick(); setInterval(tick, 2000);
+</script>
+</body>
+</html>

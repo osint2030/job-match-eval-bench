@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobmatch"
+version = "0.1.0"
+description = "Hybrid job-resume retrieval, cross-encoder re-ranking and calibrated LLM-as-judge evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "einops",
+    "httpx",
+    "matplotlib",
+    "numpy",
+    "pydantic>=2",
+    "python-dotenv",
+    "qdrant-client",
+    "rank-bm25",
+    "sentence-transformers",
+]
+
+[project.optional-dependencies]
+dev = ["ipykernel", "nbclient", "nbformat", "pytest", "ruff", "scikit-learn", "scipy", "streamlit"]
+app = ["streamlit"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+jobmatch = ["dashboard.html", "journey.html", "labeler.html", "labeler_strings.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "scripts"]

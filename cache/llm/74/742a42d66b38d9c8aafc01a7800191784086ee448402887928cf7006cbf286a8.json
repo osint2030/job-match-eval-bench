@@ -1,0 +1,1 @@
+{"model": "nvidia/nemotron-3.5-lightning-30b-a3b", "content": "{\"text\": \"میان کاربری AI مهندس LangChain RAG Pinecone\"}", "prompt_tokens": 223, "completion_tokens": 8564, "latency_s": 42.05198132700025}

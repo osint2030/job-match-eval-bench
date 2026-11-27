@@ -1,0 +1,72 @@
+[
+  {
+    "query_id": "q-022",
+    "job_id": "job-091",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-036",
+    "job_id": "job-151",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-020",
+    "job_id": "job-193",
+    "score": 2,
+    "stratum": "clear_nonmatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-029",
+    "job_id": "job-103",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-049",
+    "job_id": "job-192",
+    "score": 3,
+    "stratum": "clear_match",
+    "note": ""
+  },
+  {
+    "query_id": "q-040",
+    "job_id": "job-160",
+    "score": 0,
+    "stratum": "buzzword_trap",
+    "note": ""
+  },
+  {
+    "query_id": "q-011",
+    "job_id": "job-059",
+    "score": 1,
+    "stratum": "buzzword_trap",
+    "note": ""
+  },
+  {
+    "query_id": "q-005",
+    "job_id": "job-004",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-040",
+    "job_id": "job-157",
+    "score": 2,
+    "stratum": "seniority_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-007",
+    "job_id": "job-023",
+    "score": 2,
+    "stratum": "clear_match",
+    "note": ""
+  }
+]

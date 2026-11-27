@@ -1,0 +1,1 @@
+{"model": "nvidia/nemotron-3.5-lightning-30b-a3b", "content": "{\"text\": \"سرشناس Android Engineer Jetpack Compose Room\"}", "prompt_tokens": 221, "completion_tokens": 5296, "latency_s": 31.991795831999752}

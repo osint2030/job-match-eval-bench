@@ -1,0 +1,1 @@
+{"model": "gemini-3.5-flash-lite", "content": "{\n  \"text\": \"Senior Data Engineer (senior)\\nما به شخصی برای ساخت پایپ‌لاین‌های استریم با Kafka و Spark نیاز داریم.\\nمهارت‌های مورد نیاز: Kafka, Spark, SQL\"\n}", "prompt_tokens": 229, "completion_tokens": 48, "latency_s": 1.8645326570001544}

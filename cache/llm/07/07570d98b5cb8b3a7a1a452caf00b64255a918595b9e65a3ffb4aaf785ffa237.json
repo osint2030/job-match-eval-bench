@@ -1,0 +1,1 @@
+{"model": "nvidia/nemotron-3.5-lightning-30b-a3b", "content": "{\"text\": \"میان‌رده بک‌اند مهندس python django rest celery\"}", "prompt_tokens": 221, "completion_tokens": 4643, "latency_s": 25.912978227000167}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label pairs</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2230; --muted:#667085; --line:#dfe3ea; --accent:#3b6df0; --ok:#1a9b5b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12151c; --card:#1a1f29; --text:#e6e9f0; --muted:#98a2b3; --line:#2a303c; --accent:#6d95ff; --ok:#3ccf8a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.7 "Vazirmatn", Tahoma, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; gap:16px; align-items:center; padding:12px 16px; background:var(--card); border-bottom:1px solid var(--line); }
+  header .grow { flex:1; }
+  .bar { height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--ok); transition:width .3s; }
+  main { max-width:1100px; margin:0 auto; padding:14px 16px 40px; display:grid; gap:12px; }
+  .panels { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .card h2 { margin:0 0 8px; font-size:13px; color:var(--muted); font-weight:600; }
+  /* The query and job posting are English: always show them left-to-right, even in the Persian UI. */
+  .text { white-space:pre-wrap; direction:ltr; text-align:left; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.55; }
+  .buttons { display:flex; gap:10px; flex-wrap:wrap; direction:ltr; }
+  .buttons button { flex:1; min-width:70px; padding:12px; font:inherit; font-size:20px; font-weight:650; border-radius:9px;
+                    border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
+  .buttons button.sel { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .nav { display:flex; gap:8px; align-items:center; }
+  .nav button { padding:6px 12px; font:inherit; border-radius:7px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
+  textarea { width:100%; min-height:54px; font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); }
+  pre { margin:0; white-space:pre-wrap; font:inherit; color:var(--text); }
+  .muted { color:var(--muted); font-size:13px; } .ok { color:var(--ok); } .err { color:#d23b3b; }
+  details summary { cursor:pointer; color:var(--muted); }
+  /* Helper translation: closed by default so the English text is read first. */
+  details.tr { margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; }
+  .fa-text { white-space:pre-wrap; direction:rtl; text-align:right; margin-top:6px; }
+  .tr-warn { font-size:12px; color:var(--muted); margin-top:6px; }
+  kbd { border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <strong id="pos">…</strong>
+  <div class="grow"><div class="bar"><i id="fill" style="width:0"></i></div></div>
+  <span id="count" class="muted"></span>
+  <span id="status" class="muted"></span>
+</header>
+<main>
+  <div class="card">
+    <h2 id="t_guide"></h2><pre id="rubric"></pre>
+    <details id="exWrap" style="margin-top:8px"><summary id="t_examples"></summary><pre id="examples" class="muted"></pre></details>
+  </div>
+  <div class="panels">
+    <div class="card"><h2 id="t_query"></h2><div class="text" id="query"></div>
+      <details class="tr" id="trq" hidden><summary class="t_tr"></summary><div class="fa-text" id="query_fa"></div><div class="tr-warn t_warn"></div></details></div>
+    <div class="card"><h2 id="t_job"></h2><div class="text" id="job"></div>
+      <details class="tr" id="trj" hidden><summary class="t_tr"></summary><div class="fa-text" id="job_fa"></div><div class="tr-warn t_warn"></div></details></div>
+  </div>
+  <div class="muted" id="textNote"></div>
+  <div class="card">
+    <h2><span id="t_score"></span> <span class="muted">— <span id="t_keys"></span></span></h2>
+    <div class="buttons" id="buttons"></div>
+    <div style="margin-top:10px"><textarea id="note"></textarea></div>
+  </div>
+  <div class="nav">
+    <button id="prev"></button><button id="next"></button><button id="nextTodo"></button>
+  </div>
+</main>
+<script>
+let pairs = [], i = 0, T = {};
+const $ = (s) => document.querySelector(s);
+const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+const fa = (n) => (T.__fa ? String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]) : String(n));
+
+async function load() {
+  const r = await fetch("/api/pairs"); const d = await r.json();
+  pairs = d.pairs; T = d.t; T.__fa = d.lang === "fa";
+  document.documentElement.lang = d.lang;
+  document.documentElement.dir = d.lang === "fa" ? "rtl" : "ltr";
+  document.title = T.page_title;
+  $("#t_guide").textContent = T.guide; $("#rubric").textContent = d.rubric;
+  $("#t_query").textContent = T.query_title; $("#t_job").textContent = T.job_title;
+  $("#t_score").textContent = T.your_score; $("#t_keys").textContent = T.keys_hint;
+  $("#note").placeholder = T.note_placeholder;
+  $("#prev").textContent = T.prev; $("#next").textContent = T.next; $("#nextTodo").textContent = T.next_todo;
+  $("#textNote").textContent = T.text_note;
+  for (const el of document.querySelectorAll(".t_tr")) el.textContent = T.translation_summary;
+  for (const el of document.querySelectorAll(".t_warn")) el.textContent = T.translation_warning;
+  if (T.examples) { $("#t_examples").textContent = T.examples_title; $("#examples").textContent = T.examples; }
+  else $("#exWrap").style.display = "none";
+  const first = pairs.findIndex((p) => p.score == null);
+  i = first === -1 ? 0 : first;
+  const b = $("#buttons");
+  for (const s of [0, 1, 2, 3]) {
+    const el = document.createElement("button"); el.textContent = s; el.dataset.s = s;
+    el.onclick = () => setScore(s); b.append(el);
+  }
+  render();
+}
+
+function render() {
+  const p = pairs[i], done = pairs.filter((x) => x.score != null).length;
+  $("#pos").textContent = fill(T.pair, { i: fa(i + 1), n: fa(pairs.length) });
+  $("#count").textContent = fill(T.scored, { n: fa(done) });
+  $("#fill").style.width = (100 * done / pairs.length) + "%";
+  $("#query").textContent = p.query; $("#job").textContent = p.job;
+  for (const [box, text, id] of [["#trq", p.query_fa, "#query_fa"], ["#trj", p.job_fa, "#job_fa"]]) {
+    $(box).hidden = !text; $(box).open = false;  // always start closed: read the English first
+    $(id).textContent = text || "";
+  }
+  $("#note").value = p.note || "";
+  for (const el of document.querySelectorAll("#buttons button")) el.classList.toggle("sel", Number(el.dataset.s) === p.score);
+  if (done === pairs.length) $("#status").textContent = T.all_done;
+}
+
+async function save(p) {
+  try {
+    const r = await fetch("/api/label", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pair_id: p.pair_id, score: p.score, note: p.note || "" }) });
+    if (!r.ok) throw new Error((await r.json()).error);
+    $("#status").className = "ok"; $("#status").textContent = T.saved;
+  } catch (e) { $("#status").className = "err"; $("#status").textContent = T.not_saved + e.message; }
+}
+
+async function setScore(s) {
+  pairs[i].score = s; pairs[i].note = $("#note").value;
+  await save(pairs[i]);
+  if (i < pairs.length - 1) i++;
+  render();
+}
+$("#note").addEventListener("change", () => { pairs[i].note = $("#note").value; if (pairs[i].score != null) save(pairs[i]); });
+const go = (d) => { pairs[i].note = $("#note").value; i = Math.max(0, Math.min(pairs.length - 1, i + d)); render(); };
+// In right-to-left mode "next" is on the left, so the arrow keys follow the visual direction.
+const dir = () => (document.documentElement.dir === "rtl" ? -1 : 1);
+$("#prev").onclick = () => go(-1); $("#next").onclick = () => go(1);
+$("#nextTodo").onclick = () => { const j = pairs.findIndex((p, k) => k > i && p.score == null); if (j !== -1) { i = j; render(); } };
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (["0", "1", "2", "3"].includes(e.key)) setScore(Number(e.key));
+  else if (e.key === "ArrowLeft") go(dir()); else if (e.key === "ArrowRight") go(-dir());
+});
+load();
+</script>
+</body>
+</html>

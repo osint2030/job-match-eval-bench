@@ -1,0 +1,1 @@
+{"model": "gemini-3.5-flash-lite", "content": "{\n  \"text\": \"برنامه‌نویس مید-لیول بک‌اند Python با تسلط بر Celery و Redis\"\n}", "prompt_tokens": 207, "completion_tokens": 30, "latency_s": 9.485435148000079}

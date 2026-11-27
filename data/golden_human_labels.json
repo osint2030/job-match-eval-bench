@@ -1,0 +1,212 @@
+[
+  {
+    "query_id": "q-034",
+    "job_id": "job-127",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-032",
+    "job_id": "job-135",
+    "score": 2,
+    "stratum": "seniority_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-029",
+    "job_id": "job-117",
+    "score": 3,
+    "stratum": "seniority_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-003",
+    "job_id": "job-002",
+    "score": 3,
+    "stratum": "clear_match",
+    "note": ""
+  },
+  {
+    "query_id": "q-002",
+    "job_id": "job-017",
+    "score": 2,
+    "stratum": "seniority_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-006",
+    "job_id": "job-037",
+    "score": 2,
+    "stratum": "seniority_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-041",
+    "job_id": "job-169",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-044",
+    "job_id": "job-165",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-025",
+    "job_id": "job-087",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-010",
+    "job_id": "job-033",
+    "score": 3,
+    "stratum": "clear_match",
+    "note": ""
+  },
+  {
+    "query_id": "q-045",
+    "job_id": "job-166",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-042",
+    "job_id": "job-171",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-017",
+    "job_id": "job-074",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-044",
+    "job_id": "job-178",
+    "score": 2,
+    "stratum": "buzzword_trap",
+    "note": ""
+  },
+  {
+    "query_id": "q-008",
+    "job_id": "job-028",
+    "score": 3,
+    "stratum": "clear_match",
+    "note": ""
+  },
+  {
+    "query_id": "q-013",
+    "job_id": "job-059",
+    "score": 1,
+    "stratum": "buzzword_trap",
+    "note": ""
+  },
+  {
+    "query_id": "q-043",
+    "job_id": "job-047",
+    "score": 0,
+    "stratum": "clear_nonmatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-018",
+    "job_id": "job-112",
+    "score": 2,
+    "stratum": "clear_nonmatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-005",
+    "job_id": "job-186",
+    "score": 2,
+    "stratum": "clear_nonmatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-031",
+    "job_id": "job-132",
+    "score": 3,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-003",
+    "job_id": "job-043",
+    "score": 1,
+    "stratum": "clear_nonmatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-042",
+    "job_id": "job-020",
+    "score": 2,
+    "stratum": "clear_nonmatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-043",
+    "job_id": "job-172",
+    "score": 2,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-014",
+    "job_id": "job-060",
+    "score": 1,
+    "stratum": "buzzword_trap",
+    "note": ""
+  },
+  {
+    "query_id": "q-027",
+    "job_id": "job-116",
+    "score": 2,
+    "stratum": "seniority_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-009",
+    "job_id": "job-027",
+    "score": 2,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-013",
+    "job_id": "job-041",
+    "score": 3,
+    "stratum": "clear_match",
+    "note": ""
+  },
+  {
+    "query_id": "q-037",
+    "job_id": "job-150",
+    "score": 2,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-038",
+    "job_id": "job-143",
+    "score": 2,
+    "stratum": "vocab_mismatch",
+    "note": ""
+  },
+  {
+    "query_id": "q-012",
+    "job_id": "job-058",
+    "score": 1,
+    "stratum": "buzzword_trap",
+    "note": ""
+  }
+]

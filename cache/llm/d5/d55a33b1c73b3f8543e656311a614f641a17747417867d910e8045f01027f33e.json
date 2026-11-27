@@ -1,0 +1,1 @@
+{"model": "gemini-3.5-flash-lite", "content": "{\"text\": \"I specialize in architecting native mobile applications with a strong focus on declarative user interfaces. My background includes building robust offline-first local storage solutions and resilient network layers for mobile clients.\"}", "prompt_tokens": 191, "completion_tokens": 41, "latency_s": 5.910867407999831}

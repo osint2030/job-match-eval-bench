@@ -1,0 +1,1 @@
+{"model": "nvidia/nemotron-3.5-lightning-30b-a3b", "content": "{\"text\": \"سر ML Engineer PyTorch MLflow Airflow\"}", "prompt_tokens": 223, "completion_tokens": 5478, "latency_s": 42.126551457000005}

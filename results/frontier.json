@@ -1,0 +1,234 @@
+{
+  "embedding_model": "nomic-ai/nomic-embed-text-v1.5",
+  "judge": "v2",
+  "llm_model": "gemini-3.5-flash-lite",
+  "hardware": {
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "cpu_count": 8,
+    "memory_gb": 7.7,
+    "python": "3.13.9"
+  },
+  "labels": {
+    "total": 1352,
+    "new": 4
+  },
+  "rows": [
+    {
+      "name": "d768_r20_noexp",
+      "dim": 768,
+      "rerank_depth": 20,
+      "expansion": false,
+      "ndcg@10": 0.9776790873780352,
+      "ndcg@10_explicit": 0.9673175029463036,
+      "ndcg@10_implicit": 0.9880406718097667,
+      "p50_ms": 877.9830795001544,
+      "p95_ms": 1054.1459620499836,
+      "llm_p50_ms": null,
+      "cost_per_1k_usd": 0.0,
+      "tokens_per_query": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "pareto": false
+    },
+    {
+      "name": "d512_r20_noexp",
+      "dim": 512,
+      "rerank_depth": 20,
+      "expansion": false,
+      "ndcg@10": 0.9772854436139791,
+      "ndcg@10_explicit": 0.9680445976685773,
+      "ndcg@10_implicit": 0.9865262895593807,
+      "p50_ms": 880.1964440001484,
+      "p95_ms": 1044.4981724996524,
+      "llm_p50_ms": null,
+      "cost_per_1k_usd": 0.0,
+      "tokens_per_query": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "pareto": false
+    },
+    {
+      "name": "d256_r20_noexp",
+      "dim": 256,
+      "rerank_depth": 20,
+      "expansion": false,
+      "ndcg@10": 0.9783760856973898,
+      "ndcg@10_explicit": 0.9673175029463036,
+      "ndcg@10_implicit": 0.9894346684484756,
+      "p50_ms": 906.5927424999245,
+      "p95_ms": 1104.8771866999914,
+      "llm_p50_ms": null,
+      "cost_per_1k_usd": 0.0,
+      "tokens_per_query": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "pareto": false
+    },
+    {
+      "name": "d128_r20_noexp",
+      "dim": 128,
+      "rerank_depth": 20,
+      "expansion": false,
+      "ndcg@10": 0.9810174185852708,
+      "ndcg@10_explicit": 0.9711459792775183,
+      "ndcg@10_implicit": 0.9908888578930231,
+      "p50_ms": 888.3403405000081,
+      "p95_ms": 1097.691873949907,
+      "llm_p50_ms": null,
+      "cost_per_1k_usd": 0.0,
+      "tokens_per_query": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "pareto": false
+    },
+    {
+      "name": "d768_r0_noexp",
+      "dim": 768,
+      "rerank_depth": 0,
+      "expansion": false,
+      "ndcg@10": 0.9852267484887125,
+      "ndcg@10_explicit": 0.9733618758665201,
+      "ndcg@10_implicit": 0.9970916211109051,
+      "p50_ms": 3.6281165000673354,
+      "p95_ms": 5.78627254994899,
+      "llm_p50_ms": null,
+      "cost_per_1k_usd": 0.0,
+      "tokens_per_query": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "pareto": true
+    },
+    {
+      "name": "d768_r50_noexp",
+      "dim": 768,
+      "rerank_depth": 50,
+      "expansion": false,
+      "ndcg@10": 0.9754075140024563,
+      "ndcg@10_explicit": 0.9673175029463036,
+      "ndcg@10_implicit": 0.9834975250586087,
+      "p50_ms": 2193.419177499891,
+      "p95_ms": 2652.8030233008394,
+      "llm_p50_ms": null,
+      "cost_per_1k_usd": 0.0,
+      "tokens_per_query": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "pareto": false
+    },
+    {
+      "name": "d768_r100_noexp",
+      "dim": 768,
+      "rerank_depth": 100,
+      "expansion": false,
+      "ndcg@10": 0.9754075140024563,
+      "ndcg@10_explicit": 0.9673175029463036,
+      "ndcg@10_implicit": 0.9834975250586087,
+      "p50_ms": 4459.46978100028,
+      "p95_ms": 5244.1317422997145,
+      "llm_p50_ms": null,
+      "cost_per_1k_usd": 0.0,
+      "tokens_per_query": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "pareto": false
+    },
+    {
+      "name": "d768_r0_exp",
+      "dim": 768,
+      "rerank_depth": 0,
+      "expansion": true,
+      "ndcg@10": 0.9795537112616453,
+      "ndcg@10_explicit": 0.9671532017139939,
+      "ndcg@10_implicit": 0.9919542208092966,
+      "p50_ms": 1337.2129985000356,
+      "p95_ms": 7034.888147699394,
+      "llm_p50_ms": 1330.1616244998513,
+      "cost_per_1k_usd": null,
+      "tokens_per_query": {
+        "prompt": 148.88,
+        "completion": 111.36
+      },
+      "pareto": false
+    },
+    {
+      "name": "d768_r20_exp",
+      "dim": 768,
+      "rerank_depth": 20,
+      "expansion": true,
+      "ndcg@10": 0.9794968241837195,
+      "ndcg@10_explicit": 0.9694987871131248,
+      "ndcg@10_implicit": 0.9894948612543142,
+      "p50_ms": 2231.6439564999655,
+      "p95_ms": 7852.259540650721,
+      "llm_p50_ms": 1330.1616244998513,
+      "cost_per_1k_usd": null,
+      "tokens_per_query": {
+        "prompt": 148.88,
+        "completion": 111.36
+      },
+      "pareto": false
+    },
+    {
+      "name": "d768_r100_exp",
+      "dim": 768,
+      "rerank_depth": 100,
+      "expansion": true,
+      "ndcg@10": 0.9754075140024563,
+      "ndcg@10_explicit": 0.9673175029463036,
+      "ndcg@10_implicit": 0.9834975250586087,
+      "p50_ms": 7058.890926999766,
+      "p95_ms": 12336.951622899594,
+      "llm_p50_ms": 1330.1616244998513,
+      "cost_per_1k_usd": null,
+      "tokens_per_query": {
+        "prompt": 148.88,
+        "completion": 111.36
+      },
+      "pareto": false
+    },
+    {
+      "name": "d128_r0_noexp",
+      "dim": 128,
+      "rerank_depth": 0,
+      "expansion": false,
+      "ndcg@10": 0.9765526505529806,
+      "ndcg@10_explicit": 0.9665409435886179,
+      "ndcg@10_implicit": 0.9865643575173436,
+      "p50_ms": 2.9843970000911213,
+      "p95_ms": 5.811529949960459,
+      "llm_p50_ms": null,
+      "cost_per_1k_usd": 0.0,
+      "tokens_per_query": {
+        "prompt": 0.0,
+        "completion": 0.0
+      },
+      "pareto": false
+    },
+    {
+      "name": "d128_r20_exp",
+      "dim": 128,
+      "rerank_depth": 20,
+      "expansion": true,
+      "ndcg@10": 0.9788060380155302,
+      "ndcg@10_explicit": 0.9680445976685773,
+      "ndcg@10_implicit": 0.9895674783624832,
+      "p50_ms": 2823.1902779998563,
+      "p95_ms": 8088.519001800564,
+      "llm_p50_ms": 1330.1616244998513,
+      "cost_per_1k_usd": null,
+      "tokens_per_query": {
+        "prompt": 148.88,
+        "completion": 111.36
+      },
+      "pareto": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"model": "nvidia/nemotron-3.5-lightning-30b-a3b", "content": "{\"text\": \"ارشد مهندس داده Spark Kafka dbt Snowflake\"}", "prompt_tokens": 223, "completion_tokens": 2804, "latency_s": 20.156892805000098}

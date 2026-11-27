@@ -1,0 +1,297 @@
+{
+  "n": 30,
+  "fingerprints": {
+    "v1": "2f06c5b959bf",
+    "v2": "1016cd4b74c5"
+  },
+  "versions": {
+    "v1": {
+      "n": 30,
+      "kappa": 0.6536412078152753,
+      "kappa_ci": [
+        0.3513513513513514,
+        0.8411632451031656
+      ],
+      "spearman": 0.6828415069779545,
+      "spearman_ci": [
+        0.44833232685848523,
+        0.8641841451971328
+      ],
+      "mean_signed_error": 0.3,
+      "mean_abs_error": 0.36666666666666664,
+      "exact_match": 0.6666666666666666,
+      "vocab_mismatch": {
+        "n": 12,
+        "mean_signed_error": 0.3333333333333333,
+        "ci": [
+          0.08333333333333333,
+          0.5833333333333334
+        ]
+      },
+      "other": {
+        "n": 18,
+        "mean_signed_error": 0.2777777777777778,
+        "ci": [
+          0.0,
+          0.6111111111111112
+        ]
+      },
+      "confusion": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          5,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          13
+        ]
+      ],
+      "scores": [
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        1,
+        1,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        3,
+        1
+      ]
+    },
+    "v2": {
+      "n": 30,
+      "kappa": 0.7577092511013216,
+      "kappa_ci": [
+        0.5508698243323779,
+        0.862945900841388
+      ],
+      "spearman": 0.7555454049916336,
+      "spearman_ci": [
+        0.5585638479099928,
+        0.8812814583276465
+      ],
+      "mean_signed_error": 0.16666666666666666,
+      "mean_abs_error": 0.36666666666666664,
+      "exact_match": 0.6333333333333333,
+      "vocab_mismatch": {
+        "n": 12,
+        "mean_signed_error": 0.3333333333333333,
+        "ci": [
+          0.08333333333333333,
+          0.5833333333333334
+        ]
+      },
+      "other": {
+        "n": 18,
+        "mean_signed_error": 0.05555555555555555,
+        "ci": [
+          -0.2222222222222222,
+          0.3333333333333333
+        ]
+      },
+      "confusion": [
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          3,
+          7
+        ],
+        [
+          0,
+          0,
+          0,
+          13
+        ]
+      ],
+      "scores": [
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        3,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        0
+      ]
+    }
+  },
+  "disagreements": {
+    "v1": [
+      {
+        "query_id": "q-014",
+        "job_id": "job-060",
+        "stratum": "buzzword_trap",
+        "human": 1,
+        "judge": 3,
+        "error": 2,
+        "note": ""
+      },
+      {
+        "query_id": "q-003",
+        "job_id": "job-043",
+        "stratum": "clear_nonmatch",
+        "human": 1,
+        "judge": 2,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-005",
+        "job_id": "job-186",
+        "stratum": "clear_nonmatch",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-006",
+        "job_id": "job-037",
+        "stratum": "seniority_mismatch",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-009",
+        "job_id": "job-027",
+        "stratum": "vocab_mismatch",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      }
+    ],
+    "v2": [
+      {
+        "query_id": "q-005",
+        "job_id": "job-186",
+        "stratum": "clear_nonmatch",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-006",
+        "job_id": "job-037",
+        "stratum": "seniority_mismatch",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-009",
+        "job_id": "job-027",
+        "stratum": "vocab_mismatch",
+        "human": 2,
+        "judge": 3,
+        "error": 1,
+        "note": ""
+      },
+      {
+        "query_id": "q-012",
+        "job_id": "job-058",
+        "stratum": "buzzword_trap",
+        "human": 1,
+        "judge": 0,
+        "error": -1,
+        "note": ""
+      },
+      {
+        "query_id": "q-018",
+        "job_id": "job-112",
+        "stratum": "clear_nonmatch",
+        "human": 2,
+        "judge": 1,
+        "error": -1,
+        "note": ""
+      }
+    ]
+  },
+  "comparison": {
+    "kappa_v2_minus_v1": 0.10406804328604624,
+    "kappa_diff_ci": [
+      -0.0809923067676403,
+      0.3688428252614455
+    ],
+    "vocab_bias_v1": 0.3333333333333333,
+    "vocab_bias_v2": 0.3333333333333333,
+    "v2_less_biased_on_vocab_mismatch": false
+  },
+  "set": "golden",
+  "judge_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

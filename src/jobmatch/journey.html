@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسیر پروژه</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2230; --muted:#667085; --line:#e3e6ec; --accent:#3b6df0; --ok:#1a9b5b; --warn:#c27a06; --bad:#d23b3b; --bar:#dfe4ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12151c; --card:#1a1f29; --text:#e6e9f0; --muted:#98a2b3; --line:#2a303c; --accent:#6d95ff; --ok:#3ccf8a; --warn:#f0b252; --bad:#ff7676; --bar:#2a3140; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.75 "Vazirmatn", Tahoma, system-ui, sans-serif; }
+  main { max-width:900px; margin:0 auto; padding:16px; display:grid; gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .muted { color:var(--muted); } .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  h1 { font-size:19px; margin:0; } h2 { font-size:13px; color:var(--muted); margin:0 0 8px; font-weight:600; }
+  .now { font-size:24px; font-weight:700; }
+  .bar { height:16px; background:var(--bar); border-radius:99px; overflow:hidden; margin:10px 0; }
+  .bar i { display:block; height:100%; background:var(--accent); transition:width .5s; }
+  .bar.indet i { width:35%; animation:mv 1.4s infinite ease-in-out alternate; }
+  @keyframes mv { from { margin-inline-start:0 } to { margin-inline-start:65% } }
+  .grid { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); margin-top:6px; }
+  .stat b { display:block; font-size:21px; } .stat span { color:var(--muted); font-size:13px; }
+  .step { display:flex; gap:12px; padding:10px 0; border-top:1px solid var(--line); }
+  .step:first-of-type { border-top:0; }
+  .dot { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:14px; border:2px solid var(--line); color:var(--muted); }
+  .done .dot { background:var(--ok); border-color:var(--ok); color:#fff; }
+  .running .dot { border-color:var(--accent); color:var(--accent); font-weight:700; }
+  .stalled .dot { border-color:var(--bad); color:var(--bad); }
+  .step .t { font-weight:650; } .step .d { color:var(--muted); font-size:14px; }
+  .tag { font-size:12px; border:1px solid currentColor; border-radius:99px; padding:0 8px; margin-inline-start:6px; }
+  a { color:var(--accent); } footer { text-align:center; font-size:12px; color:var(--muted); padding-bottom:20px; }
+</style>
+</head>
+<body>
+<main id="main"><div class="card muted">در حال اتصال…</div></main>
+<footer><span id="upd"></span> · <a href="/spotcheck">صفحه‌ی بررسی دستی داده</a> · <a href="/details">جزئیات فنی (انگلیسی)</a></footer>
+<script>
+const STEPS = {
+  golden:      ["برچسب‌های انسانی نهایی شد", "۴۰ جفتی که شما نمره دادید، به دو بخش golden (۳۰) و dev (۱۰) تقسیم شد."],
+  benchmark:   ["بنچمارک مدل‌های محلی", "چهار روش جست‌وجو (BM25، dense، hybrid، hybrid + re-rank) روی ۵۰ کوئری اجرا می‌شوند و داور هوش مصنوعی نتیجه‌ها را نمره می‌دهد."],
+  calibration: ["سنجش داور با برچسب‌های شما", "داور روی ۳۰ جفت golden اجرا می‌شود تا ببینیم نمره‌هایش چقدر به نمره‌های شما نزدیک است. فقط یک بار اجرا می‌شود."],
+  full:        ["اجرای روش کامل (بسط کوئری با LLM)", "پنجمین روش: کوئری با Gemini بازنویسی می‌شود و بعد جست‌وجو انجام می‌شود."],
+  frontier:    ["منحنی کیفیت در برابر سرعت", "اثر اندازه‌ی embedding، عمق re-rank و بسط کوئری بر کیفیت و تأخیر سنجیده می‌شود (مدل nomic حدود ۵۵۰ مگابایت دانلود می‌شود)."],
+  hypotheses:  ["بررسی فرضیه‌های از پیش‌ثبت‌شده", "هر فرضیه طبق قاعده‌ای که قبل از دیدن نتیجه نوشتیم تأیید یا رد می‌شود."],
+  readme:      ["ساخت جدول‌ها و نمودارهای README", "نتیجه‌ها خودکار در README قرار می‌گیرند."],
+  spotcheck:   ["بررسی دستی نمونه‌ی داده", "حدود ۱۵ آگهی و ۱۰ کوئری را بخوانید و بگویید طبیعی‌اند یا نه."],
+  publish:     ["انتشار روی GitHub", "نیاز به تصمیم شما: اکانت، نام repo و عمومی یا خصوصی بودن."],
+};
+const STAGE = { retrieval: "اجرای روش‌های جست‌وجو", judging: "نمره دادن داور به جفت‌ها", profiling: "اندازه‌گیری سرعت (p50 / p95)", writing: "نوشتن نتیجه‌ها", loading: "بارگذاری مدل embedding (بار اول دانلود می‌شود)" };
+const $ = (s) => document.querySelector(s);
+const fa = (x) => String(x).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const dur = (s) => { if (s == null) return "نامشخص"; s = Math.round(s);
+  if (s < 60) return fa(s) + " ثانیه"; const m = Math.round(s / 60);
+  if (m < 60) return fa(m) + " دقیقه"; return fa(Math.floor(m / 60)) + " ساعت و " + fa(m % 60) + " دقیقه"; };
+const clock = (s) => s == null ? "–" : fa(new Date(Date.now() + s * 1000).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit", hour12: false }).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+const el = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; };
+
+function render(j) {
+  const cur = j.steps.find((s) => s.id === j.current), nxt = j.steps.find((s) => s.id === j.next);
+  const done = j.steps.filter((s) => s.status === "done").length;
+  let hero;
+  if (!cur) hero = `<div class="card"><h2>وضعیت</h2><div class="now ok">همه‌ی مراحل تمام شد</div></div>`;
+  else if (cur.who === "you") hero = `<div class="card"><h2>الان نوبت شماست</h2><div class="now warn">${STEPS[cur.id][0]}</div><div class="muted">${STEPS[cur.id][1]}</div><p class="muted">هیچ کار خودکاری در حال اجرا نیست و کار من منتظر شماست.</p></div>`;
+  else if (cur.status === "running" && cur.progress) {
+    const p = cur.progress, known = p.total != null && p.total > 0, frac = known ? p.done / p.total : 0;
+    hero = `<div class="card"><h2>الان در این مرحله هستیم (مرحله‌ی ${fa(done + 1)} از ${fa(j.steps.length)})</h2>
+      <div class="now">${STEPS[cur.id][0]}</div><div class="muted">${STEPS[cur.id][1]}</div>
+      <p style="margin:12px 0 0"><b>زیرمرحله:</b> ${STAGE[p.stage] || "در حال آماده‌سازی"}</p>
+      <div class="bar ${known ? "" : "indet"}"><i style="width:${known ? Math.max(1, frac * 100) : 35}%"></i></div>
+      <div class="grid">
+        <div class="stat"><b>${known ? fa(p.done) + " از " + fa(p.total) : "…"}</b><span>انجام‌شده${known ? " (" + fa(Math.round(frac * 100)) + "٪)" : ""}</span></div>
+        <div class="stat"><b>${p.rate_per_min ? fa(p.rate_per_min.toFixed(1)) + " در دقیقه" : "نامشخص"}</b><span>سرعت (۵ دقیقه‌ی اخیر)</span></div>
+        <div class="stat"><b>${dur(p.eta_s)}</b><span>زمان باقی‌مانده‌ی این زیرمرحله</span></div>
+        <div class="stat"><b>${p.eta_s != null ? "حدود ساعت " + clock(p.eta_s) : "–"}</b><span>پایان تخمینی</span></div>
+        <div class="stat"><b>${dur(p.elapsed_s)}</b><span>زمان سپری‌شده</span></div></div>
+      ${p.eta_s == null && p.stage !== "judging" ? `<p class="muted">زمان باقی‌مانده بعد از شروع نمره‌دادن داور محاسبه می‌شود.</p>` : ""}</div>`;
+  } else if (cur.status === "stalled") hero = `<div class="card" style="border-color:var(--bad)"><h2>هشدار</h2><div class="now bad">${STEPS[cur.id][0]} متوقف شده</div><p>پروسه‌ای در حال اجرا نیست و پیشرفت جدیدی ثبت نشده. جواب‌های قبلی در کش مانده‌اند و اجرای دوباره از همان‌جا ادامه می‌دهد.</p></div>`;
+  else hero = `<div class="card"><h2>مرحله‌ی بعدی (هنوز شروع نشده)</h2><div class="now">${STEPS[cur.id][0]}</div><div class="muted">${STEPS[cur.id][1]}</div></div>`;
+
+  const total = j.remaining_auto_s;
+  const sum = `<div class="card"><h2>خلاصه</h2><div class="grid">
+    <div class="stat"><b>${fa(done)} از ${fa(j.steps.length)}</b><span>مرحله تمام شده</span></div>
+    <div class="stat"><b>${total == null ? "نامشخص (منتظر محاسبه‌ی سرعت)" : dur(total)}</b><span>باقی‌مانده‌ی کل کارهای خودکار (تخمین)</span></div>
+    <div class="stat"><b>${nxt ? STEPS[nxt.id][0] : "–"}</b><span>مرحله‌ی بعد از این</span></div></div>
+    <p class="muted" style="margin:10px 0 0">زمان مراحل شروع‌نشده تخمین کلی من است و ممکن است جابه‌جا شود.</p></div>`;
+
+  const list = j.steps.map((s, i) => {
+    const mark = s.status === "done" ? "✓" : s.status === "running" ? "●" : s.status === "stalled" ? "!" : fa(i + 1);
+    const tag = s.who === "you" ? `<span class="tag warn">کار شما</span>` : s.status === "todo" && s.minutes ? `<span class="tag muted">≈ ${dur(s.minutes * 60)}</span>` : "";
+    return `<div class="step ${s.status}"><div class="dot">${mark}</div><div><div class="t">${STEPS[s.id][0]}${tag}</div><div class="d">${STEPS[s.id][1]}</div></div></div>`;
+  }).join("");
+  const mb = (b) => fa((b / 1e6).toFixed(0)) + " مگابایت";
+  const d = j.download;
+  const dl = d ? (d.state === "done"
+    ? `<div class="card"><h2>دانلود مدل nomic</h2><div class="now ok">کامل شد (${mb(d.bytes)})</div></div>`
+    : `<div class="card"><h2>دانلود مدل nomic (برای مرحله‌ی منحنی کیفیت و سرعت)</h2>
+        <div class="now">${mb(d.bytes)} از حدود ${mb(d.total)}</div>
+        <div class="bar"><i style="width:${Math.min(100, d.bytes / d.total * 100)}%"></i></div>
+        <div class="grid"><div class="stat"><b>${d.rate_bps ? fa((d.rate_bps / 1e3).toFixed(0)) + " کیلوبایت بر ثانیه" : "نامشخص"}</b><span>سرعت</span></div>
+        <div class="stat"><b>${dur(d.eta_s)}</b><span>زمان باقی‌مانده (تخمین)</span></div></div></div>`) : "";
+  const PN = { run_benchmark: "بنچمارک", run_frontier: "منحنی کیفیت و سرعت", calibrate_judge: "سنجش داور", curl: "دانلود مدل", label_ui: "صفحه‌ی برچسب‌گذاری", pytest: "تست‌ها", streamlit: "اپ Streamlit" };
+  const pname = (c) => { for (const k in PN) if (c.includes(k) || (k === "curl" && c.includes("nomic"))) return PN[k]; return c; };
+  const procs = (j.processes || []).filter((p) => !p.cmd.includes("label_ui"));
+  const sv = j.services || {};
+  const svc = `<div class="card"><h2>سرویس‌ها و پروسه‌های در حال اجرا</h2>
+    <div>${sv.dashboard ? "🟢" : "🔴"} داشبورد (همین صفحه) · ${sv.labeling ? "🟢" : "🔴"} صفحه‌ی برچسب‌گذاری (<a href="http://127.0.0.1:8766">۸۷۶۶</a>)</div>
+    ${procs.length ? procs.map((p) => `<div class="muted">▸ ${pname(p.cmd)} — ${dur(p.elapsed_s)} است که اجرا می‌شود</div>`).join("") : `<div class="muted">هیچ کار پس‌زمینه‌ای الان اجرا نمی‌شود.</div>`}</div>`;
+  const root = $("#main"); root.replaceChildren(el(hero), el(dl || "<div></div>"), el(sum), el(svc), el(`<div class="card"><h2>همه‌ی مراحل به ترتیب</h2>${list}</div>`));
+  $("#upd").textContent = "به‌روزرسانی: " + fa(new Date().toLocaleTimeString("en-GB"));
+}
+async function tick() { try { render(await (await fetch("/api/journey", { cache: "no-store" })).json()); }
+  catch (e) { $("#upd").textContent = "اتصال به سرور داشبورد قطع است"; } }
+tick(); setInterval(tick, 3000);
+</script>
+</body>
+</html>
